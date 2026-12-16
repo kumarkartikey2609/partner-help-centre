@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partner help centre</title>
+<meta name="claude:search" content="A searchable help centre of frequently asked questions for home cleaning partners, grouped by topic such as arrival, training, van, app, phone number, bookings, photos, machines, ratings, retraining, pay, documents, uniform and safety. Partners tap a topic tile or type a question to find a fixed answer, and can copy an answer to paste into WhatsApp. Purple header with a large search box above a grid of topic tiles and an accordion list. Also known as an FAQ, knowledge base or help desk.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c1f);--ink:light-dark(#1d1429,#f1ebf8);--soft:light-dark(#6b5e7a,#b9aac9);--line:light-dark(#e7e0ef,#2e2240);--card:light-dark(#faf8fc,#1c1229);--pur:#5b2a86;--pur2:light-dark(#efe6f8,#2a1a3d);--purt:light-dark(#5b2a86,#cfa9f2);--acc:#ffc93c;--warn:light-dark(#fff4d6,#3a2d0c);--warnink:light-dark(#6b4b00,#ffd875)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,4vw)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--warn);color:var(--warnink);font-size:14px;padding:10px 0}
+.draft .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.draft button{background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-weight:600}
+.draft button[aria-pressed=true]{background:var(--warnink);color:var(--warn)}
+</style>
+
+<style>
+header{background:var(--pur);color:#fff;padding-block:clamp(28px,5vw,52px) 30px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0 0 22px;color:#e6d9f2;max-width:60ch}
+.search{display:flex;align-items:center;background:#fff;border-radius:14px;padding:4px 6px 4px 16px;box-shadow:0 6px 0 #3e1a60;max-width:720px}
+.search svg{flex:none;color:#5b2a86}
+#q{flex:1;border:0;background:transparent;font:inherit;font-size:18px;padding:14px 10px;color:#1d1429;outline:none}
+#q::placeholder{color:#8a7b9a}
+#clear{border:0;background:#efe6f8;color:#5b2a86;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-weight:800;visibility:hidden}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Partner help centre</h1>
+    <p>Answers to the questions partners ask most. Tap a topic, or type a few words in English or Tagalog.</p>
+    <label class="search" for="q">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="e.g. photo rejected, sahod, sim" autocomplete="off" aria-label="Search questions">
+      <button id="clear" type="button" aria-label="Clear search">✕</button>
+    </label>
+  </div>
+</header>
+
+<style>
+.topics{background:var(--pur2);padding-block:22px}
+.topics h2{font-size:15px;margin:0 0 12px;color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid transparent;background:var(--bg);border-radius:14px;padding:12px 14px;min-height:88px;cursor:pointer}
+.grid button:hover{border-color:#a57fcb}
+.grid button[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+.grid svg{color:var(--purt)}
+.grid button[aria-pressed=true] svg{color:var(--acc)}
+.grid b{font-size:15px;line-height:1.25}
+.grid small{font-size:13px;opacity:.75}
+.grid .all{background:var(--acc);color:#2a1440}
+.grid .all svg{color:#2a1440}
+</style>
+<section class="topics" aria-label="Topics">
+  <div class="wrap">
+    <h2>Browse by topic</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+
+<style>
+.contacts{border-bottom:1px solid var(--line);padding-block:18px}
+.contacts h2{font-size:15px;margin:0 0 10px;color:var(--soft);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cgrid b{display:block;font-size:16px}
+.cgrid small{color:var(--soft);font-size:13px}
+.cgrid a{display:inline-block;margin-top:2px;color:var(--purt);font-weight:700;font-size:17px;text-decoration:none;min-height:28px}
+</style>
+<section class="contacts" aria-label="Contacts">
+  <div class="wrap">
+    <h2>HR and Operations contacts · HR office hours 10am–5pm</h2>
+    <div class="cgrid">
+      <div><b>Ms. Marchelle</b><small>Yammak HR · salary</small><br><a href="tel:+966504737501">+966 50 473 7501</a></div>
+      <div><b>Ms. Diane</b><small>Yammak HR · POW, tools, orders, van</small><br><a href="tel:+966544155713">+966 54 415 5713</a></div>
+      <div><b>Ms. Rachelle</b><small>Yammak HR</small><br><a href="tel:+966560359198">+966 56 035 9198</a></div>
+      <div><b>Mr. Faizan</b><small>Operations</small><br><a href="tel:+966549544716">+966 54 954 4716</a></div>
+    </div>
+  </div>
+</section>
+<style>
+main{padding-block:22px 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.count{color:var(--soft);font-size:14px;margin:0}
+#reset{border:0;background:none;color:var(--purt);font-weight:600;cursor:pointer;min-height:44px;padding:0 4px;visibility:hidden}
+.grp h2{font-size:21px;margin:24px 0 10px;font-weight:800;color:var(--purt)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+details[open]{border-color:#a57fcb}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;min-height:44px;font-weight:600;font-size:17px;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+summary>span:last-child{flex:1 1 220px}
+summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--purt);font-weight:800}
+details[open] summary::after{content:"–"}
+.tag{flex:none;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;margin-top:2px}
+.t-common{background:var(--pur2);color:var(--purt)}
+.t-check{background:var(--warn);color:var(--warnink)}
+.ans{padding:0 16px 16px;border-top:1px solid var(--line)}
+.ans p,.ans ul{margin:12px 0 0}
+.ans ul{padding-left:20px}
+.ans li{margin-bottom:4px}
+.note{margin-top:14px;background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 12px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.acts button:hover{border-color:#a57fcb}
+.tier{display:grid;gap:6px;margin-top:12px}
+.tier div{display:flex;align-items:center;gap:10px;font-size:15px;flex-wrap:wrap}
+.tier span{display:block;height:20px;border-radius:5px;flex:none}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}
+mark{background:var(--acc);color:#2a1440;border-radius:3px;padding:0 2px}
+</style>
+<main class="wrap">
+  <div class="bar"><p class="count" id="count"></p><button id="reset" type="button">Show all topics</button></div>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>No answer found. Try other words, or ask your trainer in your batch group.</div>
+</main>
+
+<style>
+footer{background:var(--pur);color:#fff;padding-block:28px}
+footer p{margin:0 0 6px;max-width:70ch}
+footer .soft{color:#d8c6ea;font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1429;color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<footer>
+  <div class="wrap">
+    <p><b>Still stuck?</b> Message your trainer in your batch group. Include your full name, L-number and a screenshot.</p>
+    <p class="soft">Rules and targets can change. If your trainer gives you a newer instruction, follow your trainer. Last updated 16 Dec 2026.</p>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const PUBLIC=true;
+// simple line icons (24x24 paths)
+const I={
+ plane:'<path d="M2 16l20-6-20-6 4 6-4 6z"/><path d="M6 10h8"/>',
+ grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ van:'<rect x="2" y="6" width="14" height="10" rx="1"/><path d="M16 9h4l2 3v4h-6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ sim:'<path d="M6 2h9l4 4v16H6z"/><rect x="9" y="11" width="7" height="7" rx="1"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ cam:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/>',
+ tool:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>',
+ star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+ loop:'<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ shirt:'<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ all:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+ flag:'<path d="M5 21V4h11l-1.5 4L16 12H5"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11h6M12 8v6"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/>'
+};
+const CATS=[
+ ['arrive','Arrival & joining','plane'],
+ ['train','Training & shadowing','grad'],
+ ['van','Van, driver & transport','van'],
+ ['app','UC app & account','phone'],
+ ['sim','Phone number & SIM','sim'],
+ ['book','Bookings & job time','cal'],
+ ['home',"At the customer's home",'home'],
+ ['revisit','Revisits','redo'],
+ ['conduct','Customer conduct & declarations','flag'],
+ ['photo','Photos (POW)','cam'],
+ ['machine','Machines & tools','tool'],
+ ['rate','Ratings, tiers & rebooking','star'],
+ ['rt','Retraining (PIP)','loop'],
+ ['pay','Salary, tips & deductions','coin'],
+ ['docs','HR, Iqama & payslips','card'],
+ ['health','Health, insurance & leave','heart'],
+ ['uni','Uniform & app orders','shirt'],
+ ['help','Raising a concern','chat'],
+ ['safe','Safety & wellbeing','shield']
+];
+// c: topic, q: question, a: answer (lines starting "- " become bullets), k: extra search words, top: asked often, check: note for trainers (review copy only)
+const MAIN=[
+/* ---------- Arrival & joining ---------- */
+{id:'pickup',c:'arrive',top:1,q:'I have arrived, but nobody has picked me up to take me to my accommodation. What should I do?',
+ a:['This is normal. New partners first arrive at a receiving office (for Yammak partners, this is SMASCO) and are transferred to their accommodation later. Pick-ups are not immediate and can happen late at night.','- Wait at the receiving office. The office coordinates with your accommodation supervisor.','- Keep your phone charged and stay with your batch mates.','- If you are concerned, message your trainer with your full name and L-number.'],
+ k:'sundo susunduin smasco receiving office taif jeddah accommodation accomodation pick up driver wala pa nililipat lipat transfer'},
+{id:'smascobook',c:'arrive',q:'I am still at SMASCO, but bookings are appearing in my calendar or a customer is calling me. What should I do?',
+ a:['Wait for further instructions from your trainer or HR. Do not start or end any job until you have been transferred and told to begin.'],
+ k:'smasco receiving office booking calendar customer calling tumatawag'},
+{id:'deploy',c:'arrive',top:1,q:'When will I be deployed and start receiving bookings?',
+ a:['Your profile must be set up and approved first. Your trainer will announce in the group when profiles are approved.','- While you wait, do not stay in your room. Ask your accommodation supervisor to arrange shadowing.','- Keep checking the UC app. Once your profile is approved, bookings will appear there.'],
+ k:'deploy deployed booking wala pa booking kailan kelan approved profile'},
+{id:'move',c:'arrive',q:'Can I transfer to another city, accommodation or van?',
+ a:['Treat your deployment location as permanent. A transfer is only possible if the company decides it is needed, based on demand in each location. If you have a valid reason, you may raise it with {HR}, but approval is not guaranteed.'],
+ k:'lipat palipat transfer makkah riyadh jeddah dammam city accommodation van relocate'},
+{id:'category',c:'arrive',q:'Can I move to another service category, such as ironing?',
+ a:['This depends on the company’s decision and its requirements at the time. It is not something a partner can choose.'],
+ k:'category ironing transfer lipat service'},
+{id:'flight',c:'arrive',q:'(Joining from the Philippines) I have completed my biometrics. When is my flight?',
+ a:['Please wait for the flight schedule. Your trainer will share updates in the group. No further action is needed from you at this stage.'],
+ k:'flight biometric biometrics visa pinas philippines lipad'},
+
+/* ---------- Training & shadowing ---------- */
+{id:'shadow',c:'train',top:1,q:'What is shadowing, and what should I do during it?',
+ a:['Shadowing means you accompany an experienced partner (your mentor) to real bookings and learn how the work is done.','- Ask your accommodation supervisor to arrange it.','- Observe closely and ask questions. Discuss difficult situations with your mentor before they happen.','- Inform your trainer in the group when you start and when you finish.','- If you missed shadowing, stay in contact with your mentor for advice.'],
+ k:'shadowing shadow mentor'},
+{id:'noshadow',c:'train',q:'I already have bookings, but I have not done shadowing yet. What should I do?',
+ a:['Shadowing will be arranged for you. If it is delayed, go ahead and attend your bookings.'],
+ k:'shadowing wala pa booking delay'},
+{id:'f10',c:'train',q:'What is the F10 rating?',
+ a:['F10 refers to your first 10 customer ratings after training. It shows how well you start and helps build good habits from the beginning. Aim for 5 stars on every one. Your trainer will tell you the passing target.'],
+ k:'f10 first 10 unang rating'},
+{id:'new',c:'train',q:'May I tell the customer that I am new?',
+ a:['No. You have been fully trained. Telling customers you are new can make them doubt your work and may lead to lower ratings.'],
+ k:'bago new first time'},
+
+/* ---------- Van, driver & transport ---------- */
+{id:'van',c:'van',q:'What time is the van pick-up?',
+ a:['Each accommodation has its own van schedule.','- Ask your accommodation supervisor for your pick-up time.','- Ask colleagues from your agency in the same building which van is yours, so you do not board the wrong one.','- Be ready before the pick-up time.'],
+ k:'van sundo pick up driver oras anong oras what time dinner'},
+{id:'novan',c:'van',q:'I have no booking today. Do I still need to ride the van?',
+ a:['Please ask your accommodation supervisor what to do on days with no booking.'],
+ k:'van walang booking no booking sasama'},
+{id:'late',c:'van',top:1,q:'The driver cannot find the location, or I am running late. May I message the customer?',
+ a:['Do not message the customer to cancel or reschedule.','- Message the driver and share your current location. Finding the drop-off point is the driver’s responsibility.','- If you are going to be late, politely inform the customer through the app and let your trainer know.'],
+ k:'driver location late hindi mahanap tablet cancelled message client customer'},
+{id:'wrongdrop',c:'van',q:'The driver dropped me at the wrong location. What should I do?',
+ a:['Always confirm the location before you get off the van. If you have already been dropped at the wrong place, contact the customer through the app chat to find the correct house, and report the incident.'],
+ k:'wrong location maling lugar drop driver dropped'},
+{id:'vanac',c:'van',q:'The van is too hot because the air conditioning is not working.',
+ a:['Raise a ticket in the app and inform {DIANE}. Do not refuse the job because of this.'],
+ k:'van aircon ac init hot air conditioning'},
+{id:'noac',c:'van',q:'I refused to work because the van had no air conditioning. Why did I receive a deduction?',
+ a:['Refusing to work, for any reason, leads to a salary deduction and an investigation. If you face an operational issue such as a van without AC, do not refuse the job: raise a ticket in the app and inform {HR}.'],
+ k:'refuse refused aircon ac van deduction bawas'},
+{id:'driverissue',c:'van',q:'My driver drives recklessly, uses a phone while driving, or behaves rudely. How do I report this?',
+ a:['Raise a ticket in the app and inform {HR}. Include the date, time and details of what happened.'],
+ k:'driver reckless phone rude bastos report change driver'},
+{id:'driverrel',c:'van',q:'Another partner’s personal relationship with the driver is affecting our drop-offs. What should I do?',
+ a:['Raise a ticket in the app. Share facts and any evidence you have, not assumptions.'],
+ k:'driver relationship drop dropping affected'},
+
+/* ---------- UC app & account ---------- */
+{id:'appstuck',c:'app',top:1,q:'My UC app shows “training”, shows no bookings, or is not loading. What should I do?',
+ a:['This usually means your profile is still being set up or approved.','- Log out of the UC app and log in again.','- Check that the phone number in your profile is correct.','- If the problem continues after your trainer confirms approval, send a screenshot in the group.','- There is no need to keep uninstalling and reinstalling the app.'],
+ k:'app uc app ayaw hindi ma loading job history training update uninstall install reinstall not working error'},
+{id:'noload',c:'app',q:'I have no mobile data (load). How can I start and end my job?',
+ a:['Ask a colleague or your driver to help you start and end the job on time.'],
+ k:'load data internet walang load start end job'},
+{id:'nocx',c:'app',q:'I finished the job, but the customer has disappeared from my app, so I cannot end it.',
+ a:['This only happens when the job was not started in the app before you began working. Always start the job in the app first, then start cleaning.'],
+ k:'customer disappeared nawala client end job app'},
+{id:'waitpay',c:'app',q:'I cannot end the job because the app shows “waiting for payment”.',
+ a:['Raise this with {HROPS}.'],
+ k:'waiting for payment end job payment'},
+{id:'notinapp',c:'app',q:'The driver can see my booking, but it does not appear in my app. What should I do?',
+ a:['Inform {HROPS} straight away.'],
+ k:'booking not in app driver can see wala sa app'},
+{id:'binary',c:'app',q:'We work as a pair (binary), but the app shows me as an individual.',
+ a:['Send a screenshot from both phones to your trainer, and make sure each partner is logged in to their own account.'],
+ k:'binary partner individual pair'},
+{id:'iphone',c:'app',q:'I cannot download the UC Partner app on my iPhone.',
+ a:['Change your App Store country or region to Saudi Arabia (KSA) and update your phone’s software, then search for the app again.'],
+ k:'iphone ios app store download install'},
+
+/* ---------- Phone number & SIM ---------- */
+{id:'sim',c:'sim',top:1,q:'My SIM has expired, I have a new number, or my number is incorrect in the app.',
+ a:['- Do not log in to the UC app with a new number until it has been updated. Inform your trainer first.','- Complete the Contact Number Update form (link shared in your batch group).','- Your trainer will forward it to the office. There is no fixed timeline, but your trainer will follow up.'],
+ k:'sim number numero # palitan expired load stc mobily contact number update'},
+/* ---------- Bookings & job time ---------- */
+{id:'startwhen',c:'book',top:1,q:'When should I start the job in the app: when the driver drops me off, or when the customer lets me in?',
+ a:['Start the job when the customer lets you into the house.'],
+ k:'start job kailan simula compound drop customer house'},
+{id:'wait20',c:'book',q:'The driver has dropped me off, but the customer says they will arrive in 20 minutes. What time should I finish?',
+ a:['Politely inform the customer that the booking time has already started. Your end time stays the same as it would be from your drop-off time, so your next booking is not affected.'],
+ k:'wait 20 minutes late customer end time next booking'},
+{id:'nothome',c:'book',top:1,q:'The customer is not at home, or wants to cancel or reschedule. What should I say?',
+ a:['Reply politely: “No worries, Madam. Kindly contact our Customer Care team through the Help Center for assistance with your booking.”','- Never ask the customer to cancel or reschedule.','- Never promise that a reschedule will be approved.','- If you have been waiting for a long time, call your trainer.','- If the customer has cancelled but the booking still shows in your app, raise a ticket in the app and keep screenshots.','If a trainer contacts you about a cancelled or rescheduled booking, explain honestly what happened. This is your opportunity to share your side.'],
+ k:'cancel cancelled reschedule hindi dumating waiting naghihintay wala client paf help center'},
+{id:'noanswer',c:'book',q:'The customer is not answering the door or the phone (or gave the wrong location). How long should I wait?',
+ a:['Wait for 30 minutes. If the customer still does not respond, call your driver to pick you up.'],
+ k:'door hindi binubuksan no answer wrong location 30 minutes waiting wait'},
+{id:'late1h',c:'book',q:'I am running about one hour late. Should I still go to the booking?',
+ a:['Yes, as long as you are still within the cut-off time.'],
+ k:'late 1 hour isang oras cut off'},
+{id:'early',c:'book',top:1,q:'I have finished early. May I leave?',
+ a:['No. Please stay until the booking end time.','- Ask the customer if there is any small task you can do, tidy up, or double-check your work.','- Start and end the job only inside the customer’s home, at the booking time. Never in the van or at the accommodation.','- Mistakes with start or end times can lead to a warning letter.','Leaving early results in an unhappy customer and a poor rating. Going the extra mile earns repeat bookings.'],
+ k:'tapos early maaga uwi umalis start job end job oras booking time warning letter'},
+{id:'extend',c:'book',q:'Can a booking be extended?',
+ a:['No. The same booking cannot be extended. Suggest that the customer creates a new booking for the extra time.'],
+ k:'extend extension dagdag oras additional time'},
+{id:'instant',c:'book',q:'What is an instant client?',
+ a:['An instant client is a customer who books an instant (same-time) service rather than scheduling it in advance.'],
+ k:'instant client customer on the spot'},
+{id:'missed',c:'book',q:'I did not attend a booking, and it is still showing as a pending job. What should I do?',
+ a:['Make sure you attend every booking. If, for reasons beyond your control, the driver could not drop you and the job shows as pending, you can ignore it.'],
+ k:'pending job did not attend missed booking driver could not drop'},
+{id:'binarysick',c:'book',q:'We work as a pair (binary), but my partner is on sick leave and we have bookings. What should I do?',
+ a:['You still need to deliver the service. Please inform {HR} so they are aware.'],
+ k:'binary partner sick leave alone mag isa'},
+{id:'accstart',c:'book',q:'I started a job in the app by mistake. What should I do?',
+ a:['Always be careful never to start a job by mistake, because the system will add an extra booking in the app. If it does happen, do not make any further changes in the app, and inform {HROPS} straight away.'],
+ k:'started mistake accidentally start job mali'},
+{id:'overlap',c:'book',q:'My current booking runs past the start time of my next booking in the app. What should I do?',
+ a:['Raise this immediately with your trainer, or with {HROPS}.'],
+ k:'overlap two bookings same time next booking clash'},
+{id:'hours',c:'book',q:'Why do some partners get only 2-hour bookings while others get 4-hour bookings?',
+ a:['Bookings are assigned automatically by the system, based on operational demand.'],
+ k:'2 hours 4 hours booking hours uneven konti'},
+{id:'ot',c:'book',q:'Can I work overtime (OT)?',
+ a:['Only when your trainer announces OT.','- Confirm it in the app and send a screenshot to your trainer so it counts as OT.','- Your end time stays the same. The extra booking is added only to your free time.'],
+ k:'ot overtime extra hours 10hrs'},
+{id:'fewbook',c:'book',q:'We have only a few bookings. Will this affect our salary?',
+ a:['No. Having fewer bookings does not affect your salary.'],
+ k:'few bookings konti booking salary sahod affect'},
+
+/* ---------- At the customer's home ---------- */
+{id:'notpresent',c:'home',q:'The customer is not at home but still wants me to work. Should I go ahead?',
+ a:['Yes. With the customer’s approval, take before-and-after photos and complete a proper handover with the customer through the app chat.'],
+ k:'customer not home wala client work alone before after photo handover'},
+{id:'residential',c:'home',q:'Are we allowed to clean offices, schools or salons?',
+ a:['No. Our service covers residential homes only.'],
+ k:'office school salon opisina commercial'},
+{id:'car',c:'home',q:'Is car cleaning included in the service?',
+ a:['Basic cleaning inside the car, such as vacuuming, is acceptable.'],
+ k:'car kotse sasakyan vacuum'},
+{id:'heights',c:'home',q:'The customer wants me to clean high areas or the outside of windows, but I have no ladder or safety equipment.',
+ a:['Politely explain to the customer that you need the proper equipment to do this task safely and effectively, and do your best with what is available. Never put yourself at risk: do not clean outside windows or at a height without proper safety equipment.'],
+ k:'high window bintana ladder hagdan taas safety equipment'},
+{id:'friend',c:'home',q:'May a friend or another available partner join my booking to help finish faster?',
+ a:['No. This is strictly not allowed.'],
+ k:'friend kaibigan help tulong join booking vacant pro'},
+{id:'damage',c:'home',q:'What happens if I accidentally damage something in the customer’s home?',
+ a:['Always work carefully to avoid causing any damage. If something is damaged by mistake, the company will take action accordingly.'],
+ k:'broke nasira damage basag sira gamit salary cut'},
+{id:'tools',c:'home',q:'The customer has asked me to bring cleaning tools or equipment.',
+ a:['You bring: the steam machine (kitchen), the scrubbing machine (bathroom) and two cleaning chemicals (one for the kitchen, one for the bathroom).','The mop, vacuum, broom and other supplies are provided by the customer.','For a new customer, send a short, polite message in the app before the booking listing what you will bring.'],
+ k:'tools equipment gamit dala mop vacuum broom chemicals bring'},
+{id:'broken',c:'home',q:'The customer’s tools are broken or damaged.',
+ a:['Always check the customer’s tools before using them. If anything is broken, report it in the app right away, even if the customer is not there, so there is a record. If you do not report it, you may be held responsible and receive a low rating.'],
+ k:'sira broken damaged gamit ng client tools'},
+{id:'heavy',c:'home',q:'The customer has given me more work than the booking time allows.',
+ a:['Stay calm and polite. Do not argue or make excuses. Focus on completing the most important areas within the booking time, and do not leave before the end time. Inform your trainer afterwards if there was a problem.'],
+ k:'sobra trabaho too much work galit angry customer washout'},
+
+/* ---------- Revisits ---------- */
+{id:'revisit',c:'revisit',top:1,q:'What is a revisit?',
+ a:['A revisit happens when a customer reports a poor service experience and UC offers a free follow-up service as compensation. A service professional is sent to the customer’s home to deliver the service again. A revisit can be assigned to any professional.'],
+ k:'revisit balik ulit complaint compensation'},
+{id:'revisitwhy',c:'revisit',q:'I was assigned a revisit, but I did not receive any bad rating. Why?',
+ a:['A revisit can be assigned to any available professional, so it does not mean the complaint was about your work. Ask the customer about the issue from the last booking, focus on improving it, and do a proper handover before you leave.'],
+ k:'revisit bakit why bad rating assigned'},
+{id:'revisitarea',c:'revisit',q:'During a revisit, may I clean a different area or a different house?',
+ a:['No. A revisit only covers the same areas that were cleaned in the original booking.'],
+ k:'revisit different house area iba'},
+{id:'revisitcount',c:'revisit',q:'How many revisits can a customer request?',
+ a:['One revisit per booking.'],
+ k:'revisit how many ilan limit'},
+{id:'revisitrepeat',c:'revisit',q:'A customer keeps requesting revisits. What should I do?',
+ a:['Deliver the booking as normal. The company will review the history and take action if required.'],
+ k:'revisit repeated many times paulit ulit'},
+{id:'revisitloc',c:'revisit',q:'A customer’s revisit is at a different location from the original booking.',
+ a:['Raise a ticket in the app and report it to {OPS} so it can be investigated.'],
+ k:'revisit different location address'},
+{id:'revisitot',c:'revisit',q:'Is a revisit counted as overtime (OT)?',
+ a:['Yes. A revisit is still counted as OT.'],
+ k:'revisit ot overtime'},
+
+/* ---------- Customer conduct & declarations ---------- */
+{id:'declare',c:'conduct',top:1,q:'A customer behaved inappropriately towards me, but I did not file a declaration. Is that a problem?',
+ a:['Yes. A declaration is mandatory. Without a proper declaration, the incident cannot be recorded or acted on. File your declaration within 24 hours of the incident.'],
+ k:'declaration harassment bastos pervert inappropriate report 24 hours'},
+{id:'declarelate',c:'conduct',q:'I want to file a declaration, but my supervisor was not in the office and the 24 hours are nearly over.',
+ a:['You can still file it. Inform your supervisor by chat on the same day, then go to the office to complete the declaration.'],
+ k:'declaration supervisor wala office 24 hours'},
+{id:'refuse',c:'conduct',q:'I was harassed by a customer and have filed a declaration. Can I refuse if the same customer books me again?',
+ a:['Yes. Please also raise it with your supervisor and {HR}.'],
+ k:'harass harassment refuse ayaw customer again declaration'},
+{id:'refuseother',c:'conduct',q:'Another partner has a declaration against a customer. Can I also refuse that customer?',
+ a:['Please ask {DIANE} for guidance before refusing.'],
+ k:'declaration other pro refuse customer'},
+{id:'male',c:'conduct',q:'Is it okay to work if only a male customer is at home?',
+ a:['Yes. Do not judge customers unfairly, but always stay alert and observant.'],
+ k:'male lalaki customer alone'},
+{id:'trapped',c:'conduct',q:'The customer will not let me leave the house at the end of the booking. What should I do?',
+ a:['Politely explain that you have another booking, and that the customer can contact Customer Care with any further issue. If the customer still will not let you leave, call your driver and your supervisor immediately.'],
+ k:'ayaw palabasin let me out leave house trapped'},
+{id:'askleave',c:'conduct',q:'The customer has asked me to leave after I have already started the job.',
+ a:['Raise a ticket in the app so the team can follow up with the customer.'],
+ k:'customer asked leave paalis started job'},
+
+/* ---------- Photos (POW) ---------- */
+{id:'pow',c:'photo',top:1,q:'What is POW?',
+ a:['POW stands for Proof of Work: the photo of your kit and machines that you upload at each booking.','- “Yes” means your photo is in an acceptable format.','- “No” means your photo is not in an acceptable format.'],
+ k:'pow proof of work yes no meaning'},
+{id:'rejected',c:'photo',top:1,q:'Why was my POW photo rejected when everything is visible?',
+ a:['Photos are checked automatically. Common reasons for rejection:','- The steam machine is hidden or cut off.','- The scrubbing machine has no brush attached.','- Wires are untidy or covering the machine.','- The photo is too close, blurry or dark.','- The photo was taken outside the booking time or not at the customer’s location.','Take the photo after you arrive and before the job ends. If you believe the rejection is wrong, complete the POW Issue Form with your photo. If you do not report it, it may be counted towards a deduction.'],
+ k:'picture photo rejected pow not accepted fail failure kita naman bag kit malinaw'},
+{id:'powerror',c:'photo',q:'I cannot upload my POW photo because of an app error.',
+ a:['Contact {DIANE} for assistance, and keep a screenshot of the error.'],
+ k:'upload error picture photo app error hindi ma upload'},
+{id:'powno',c:'photo',q:'I uploaded a proper photo, but POW still shows “No”. Will this affect my performance?',
+ a:['Inform {DIANE}. Always keep proof (a screenshot) of every photo you upload.'],
+ k:'pow no proper photo uploaded proof screenshot'},
+{id:'bags',c:'photo',q:'How many bags should appear in the photo?',
+ a:['Follow the sample photo your trainer shared in training. Make sure the machines and all attachments are clearly visible.'],
+ k:'bag isa dalawa one two picture'},
+{id:'forgot',c:'photo',q:'I forgot to take the bag photo.',
+ a:['The photo must be taken during the booking time at the customer’s location, so it cannot be added later. Inform your trainer. A missing photo counts as a failure and resets your photo streak to 0.'],
+ k:'nakalimutan forgot picture photo bag'},
+{id:'deduct',c:'photo',q:'What happens if I receive POW warnings? Why is my SAR 100 bag allowance missing?',
+ a:['- More than 3 warnings for late or unclear photos leads to a deduction. Deductions are not refunded.','- Bag allowance (SAR 100): if your POW score is below 85% (more than 5 improper photos, at SAR 20 each), you do not receive the bag allowance that month.','Check your POW % in the app. If you believe the allowance is missing by mistake, raise it in the app and then contact {HR}.'],
+ k:'deduction bawas allowance bag kit 100 payslip pow percent sar'},
+
+/* ---------- Machines & tools ---------- */
+{id:'machine',c:'machine',top:1,q:'My steam or scrubbing machine has broken. What should I do?',
+ a:['- Order a replacement in the UC app and send the screenshot to your trainer.','- In the meantime, ask your supervisor for a spare machine from storage.','- Keep bringing the machine for your bag photo.','- If your order is delayed, complete the delayed-order form with proof of order (link in your batch group).'],
+ k:'sira umusok machine steam steaming scrub scrubbing order broken hindi gumana'},
+{id:'nomachine',c:'machine',q:'My machine has not been delivered yet, and the customer is asking for it.',
+ a:['Ask your supervisor for help, or borrow a machine from a partner who is off that day. Machines are delivered to your accommodation, so check with your supervisor and, if it is delayed, complete the delayed-order form.'],
+ k:'machine wala pa deliver delivered received borrow hiram'},
+{id:'incomplete',c:'machine',q:'My tool kit is incomplete. Will this affect my POW?',
+ a:['Yes, it can. Report the missing or incomplete items to {DIANE} straight away to avoid any action being taken against you.'],
+ k:'incomplete tools kulang gamit kit pow missing'},
+
+/* ---------- Ratings, tiers & rebooking ---------- */
+{id:'show',c:'rate',top:1,q:'When will my new rating appear in the app?',
+ a:['New ratings take about 3–5 days to appear. Some ratings are hidden at first.'],
+ k:'rating wala pa lumabas makita appear show hidden'},
+{id:'nochange',c:'rate',top:1,q:'I keep receiving 5-star ratings. Why isn’t my app rating going up?',
+ a:['Your app rating is the average of your last 50 ratings. When a new 5-star rating replaces an older 5-star rating, the average stays the same. Keep collecting 5-star ratings: as older, lower ratings drop out, your average will increase.'],
+ k:'rating not changing 5 star hindi tumataas average compute computation'},
+{id:'old',c:'rate',top:1,q:'When will an old low rating disappear?',
+ a:['Your rating is the average of your last 50 ratings. An old rating drops out once you have 50 newer ones.'],
+ k:'3 star mababa alis bura low rating 50 tanggal'},
+{id:'compute',c:'rate',q:'How is my rating calculated?',
+ a:['Your rating is an average: all your ratings (your last 50) are added together and divided by the number of ratings received.','Example: 48 ratings of 5 stars and 2 ratings of 4 stars = (240 + 8) ÷ 50 = 4.96.'],
+ k:'compute calculate computation average rating formula'},
+{id:'latearrival',c:'rate',q:'How can I avoid a low rating when I am running late?',
+ a:['Inform the customer in advance that you are running late, and apologise politely when you arrive. This greatly reduces the chance of a low rating.'],
+ k:'late arrival low rating apologise sorry'},
+{id:'disagree',c:'rate',q:'I disagree with a customer’s comment. What should I do?',
+ a:['Treat every customer comment as feedback, even if you disagree with it, and use it to improve on your next booking.'],
+ k:'disagree comment unfair feedback'},
+{id:'whorated',c:'rate',q:'Can I find out which customer gave me a low rating?',
+ a:['No. This information is not shared.'],
+ k:'who rated sino customer low rating bad'},
+{id:'deletecomment',c:'rate',q:'Can a rating or comment be deleted once it is visible in the app?',
+ a:['No. Ratings and comments cannot be deleted or removed.'],
+ k:'delete comment rating remove bura'},
+{id:'more',c:'rate',q:'How can I get more good ratings?',
+ a:['- Greet the customer and stay polite, even if they are in a bad mood.','- Use your machines without being asked.','- Never leave before the end time.','- Before you leave, ask: “Madam, if you are satisfied, please leave a good comment and rate me.”','Do not pressure a customer to rate you.'],
+ k:'star rate comment feedback good rating 5 star hindi nagbibigay'},
+{id:'tiers',c:'rate',top:1,q:'How do the tiers (Diamond, Gold, Silver, Bronze) work?',
+ a:['Your tier is based on the average of your last 50 ratings:','TIERS','To be placed in a tier, you must also meet the rebooking target and the photo (POW) failure limit. Ask your trainer for the current targets.'],
+ k:'tier diamond gold silver bronze pip new hire'},
+{id:'bronze',c:'rate',q:'My rating is high (for example 4.92). Why am I only Bronze?',
+ a:['Your tier also depends on your rebooking rate and your photo (POW) failures, not just your rating. If you miss either, you will be placed lower. Send a screenshot to your trainer so they can check.'],
+ k:'bronze 4.92 tier mali wrong'},
+{id:'rebook',c:'rate',top:1,q:'A customer booked me again, but it did not count as a rebooking. Why?',
+ a:['To count as a rebooking, the customer must choose you specifically, by selecting your profile, when booking. If they choose “Best Available Pro”, the system assigns any available professional and it will not count as your rebooking. Explain this politely to satisfied customers.'],
+ k:'repeat rebooking rebook ulit best available pro customer twice'},
+{id:'rebookrate',c:'rate',q:'Why does my rebooking rate keep changing?',
+ a:['Your rebooking rate compares the number of rebookings with the number of customers you serve. As you serve more customers, the rate changes unless your rebookings grow at the same pace, so it will naturally go up and down.'],
+ k:'rebooking rate changing percent bumaba'},
+{id:'repeatgone',c:'rate',q:'Why is UC removing my repeat customers?',
+ a:['Bookings are assigned automatically by the system. They are not changed manually by anyone.'],
+ k:'repeat customer removed tinanggal system'},
+{id:'cxcantfind',c:'rate',q:'My customer says she cannot find my name in the app to book me again.',
+ a:['Ask the customer to call Customer Service and request you by name.'],
+ k:'customer cannot find name book again request'},
+
+/* ---------- Retraining (PIP) ---------- */
+{id:'rtwill',c:'rt',top:1,q:'Will I be sent to retraining?',
+ a:['If your rating stays below 4.75, you will be placed in PIP (retraining). The training team will work with you to bring your scores back up so you can earn incentives again.'],
+ k:'retraining rt pip 4.6 4.7 4.75 mababa'},
+{id:'bookrt',c:'rt',top:1,q:'How do I book my retraining, and what if I cannot see a slot?',
+ a:['- Book within 24 hours of your profile being blocked for retraining.','- Book only on your accommodation’s pick-up days, never on your day off. Do not pick a random day.','- If you cannot see a slot (or your trainer’s name) on your pick-up day, contact your trainer straight away.','- Booking the wrong date or changing your slot results in a penalty.'],
+ k:'retraining book slot schedule rt booking blocked trainer name random day'},
+{id:'rtresched',c:'rt',q:'Can I reschedule my retraining?',
+ a:['No, unless your trainer, HR or manager advises you to.'],
+ k:'reschedule retraining rt move change'},
+{id:'rtwork',c:'rt',q:'I already have a retraining deduction. Why do I still need to work my bookings?',
+ a:['The retraining deduction is a penalty for not reaching the target. You must still deliver every job assigned to you. Refusing a job leads to a further deduction.'],
+ k:'rt deduction retraining work refuse'},
+{id:'rtrefund',c:'rt',q:'How can I make sure my retraining deduction is refunded?',
+ a:['Once the retraining status is removed from your app, you become eligible for the refund. The refund should appear in your next payout after your profile is reset.'],
+ k:'refund retraining deduction rt balik'},
+{id:'l3',c:'rt',q:'What happens if I reach Level 3 and still do not meet the target?',
+ a:['Your case moves to Level 4 action. Your performance will be reviewed, and any further chance depends on your performance and your commitment to improving.'],
+ k:'level 3 level 4 l3 l4 retraining target'},
+{id:'blocked',c:'rt',q:'My profile is permanently blocked, but I still have bookings. Should I attend them?',
+ a:['Yes. Attend all your bookings and wait for further instructions.'],
+ k:'blocked permanently profile bookings l4'},
+
+/* ---------- Salary, tips & deductions ---------- */
+{id:'salary',c:'pay',top:1,q:'I have not received my salary yet. What should I do?',
+ a:['Raise a ticket in the app and inform {MARCHELLE}. HR office hours are 10am–5pm.'],
+ k:'sahod salary sweldo kailan kelan wala pa payout payslip'},
+{id:'tips',c:'pay',top:1,q:'When will I receive my tips? My tips are not showing.',
+ a:['Tips for this month are paid with next month’s salary. Tips can also take a few days to appear in the app. If a tip is still missing after payday, raise a ticket in the app.'],
+ k:'tip tips cutoff cut off wala tip next month'},
+{id:'mismatch',c:'pay',q:'My salary and the incentives shown in the app do not match.',
+ a:['Raise a ticket in the app so it can be checked.'],
+ k:'salary incentive mismatch not same hindi tugma'},
+{id:'incentive',c:'pay',top:1,q:'What do I need to do to earn incentives?',
+ a:['Incentives are based on your tier and rebooking. You must meet all three:','- Rating: 4.80 or above. Bronze 4.75–4.79 does not earn incentives.','- The rebooking target.','- The audit / photo (POW) failure limit.','If you miss even one, you will be placed in PIP and will not receive incentives. Ask your trainer for the current targets.'],
+ k:'incentive incentives insentibo 50 30 ratings criteria pip audit'},
+{id:'dc',c:'pay',q:'My ratings are good and I have never been in retraining, but I have never been a DC winner. Why?',
+ a:['Rewards are not based on ratings alone; rebooking numbers also count. If you believe you qualified, raise a ticket in the app.'],
+ k:'dc winner reward award ratings good'},
+{id:'rtdeductwhen',c:'pay',q:'Will the retraining deduction be taken from my next salary?',
+ a:['Yes. The retraining deduction is taken from your next salary.'],
+ k:'retraining deduction rt next salary bawas'},
+{id:'rewards',c:'pay',q:'How and when are rewards given to partners in other cities?',
+ a:['Rewards for all cities are organised by the HR team. For details, contact {HR}.'],
+ k:'reward rewards other city award prize'},
+{id:'package',c:'pay',q:'Is there a bonus for selling packages in December?',
+ a:['Yes, for December 2026 only. Sell a package (Routine or Bundle) to a customer who is new to packages in this category:','- 2 new packages: SAR 100','- 3 new packages: SAR 200','- 4 new packages: SAR 300','- 5 new packages: SAR 500','Ask politely after a great visit. Let the customer know that with a package they get the same trusted professional, pay less, can reschedule or pause for free, and pay no extra fees.'],
+ k:'package bonus christmas december routine bundle'},
+
+/* ---------- HR, Iqama & payslips ---------- */
+{id:'noiqama',c:'docs',q:'Can I be deployed before I receive my ATM card or physical Iqama?',
+ a:['Yes. You can be deployed while these are being processed. Contact your accommodation supervisor and {HR} to follow up.'],
+ k:'iqama atm card deployed physical wala pa'},
+{id:'atm',c:'docs',top:1,q:'My ATM card does not work, I cannot withdraw money, or I need my PIN.',
+ a:['Contact {HR}. Office hours are 10am–5pm.','Never share your PIN or OTP with anyone.'],
+ k:'atm pin withdraw card qr code activate bank hindi ma withdraw'},
+{id:'iqama',c:'docs',q:'My Iqama has expired. Is the renewal automatic?',
+ a:['Please contact {HR} about your Iqama renewal.'],
+ k:'iqama expire expired renew renewal'},
+{id:'payslip',c:'docs',q:'How can I request my payslip?',
+ a:['Send an email to M-Care to request your payslip.'],
+ k:'payslip pay slip request mcare email'},
+{id:'loan',c:'docs',q:'Can I get a phone loan?',
+ a:['Yes. Please contact {HR} for details.'],
+ k:'phone loan cellphone utang'},
+
+/* ---------- Health, insurance & leave ---------- */
+{id:'sick',c:'health',top:1,q:'I am sick and cannot attend my booking.',
+ a:['Do not call the customer.','- If you are still at the accommodation: inform your supervisor immediately and obtain a sick leave from the hospital.','- If you are already in the van: inform your supervisor and wait for instructions. If you are sent to the hospital, obtain a sick leave.','Not following this process may lead to disciplinary action.'],
+ k:'sick may sakit leave hospital masama pakiramdam'},
+{id:'checkup',c:'health',q:'I need a medical check-up, but my supervisor says there is no van or driver available.',
+ a:['Wait for your supervisor’s further instructions.'],
+ k:'check up doctor hospital clinic van driver supervisor'},
+{id:'insurance',c:'health',q:'Which hospitals does my insurance cover, what is covered, and can I be refunded if I was taken to a clinic outside my network?',
+ a:['Please contact your supervisor or {HR} for your insurance network, your coverage and any refund requests.'],
+ k:'insurance hospital clinic coverage refund medical'},
+{id:'bereave',c:'health',q:'A close family member has passed away. Can I request a day of leave?',
+ a:['Please inform your accommodation supervisor.'],
+ k:'family died namatay leave bereavement'},
+{id:'sicknotack',c:'health',q:'My supervisor did not accept the sick leave given by the hospital.',
+ a:['Contact {HR} for assistance.'],
+ k:'sick leave not accepted supervisor hospital'},
+
+/* ---------- Uniform & app orders ---------- */
+{id:'uniform',c:'uni',top:1,q:'I need a new uniform, or I am unable to order one.',
+ a:['Order it through the UC app. Then send your trainer all of the following (incomplete requests cannot be followed up):','- Order number','- L-number','- Order date and expected delivery date','- Accommodation','- Photo of your old uniform','- Screenshot of the order','Yammak partners: the purple Yammak uniform is the official uniform. Return the old maroon UC uniform to your supervisor.'],
+ k:'uniform unipormi order maroon purple damit'},
+{id:'orderdelay',c:'uni',q:'I ordered something in the UC app, but the expected delivery date keeps changing.',
+ a:['Follow up with {DIANE}.'],
+ k:'order delivery date delay changing'},
+{id:'cod',c:'uni',q:'When I check out an order in the UC app, it shows a cash-on-delivery (COD) price.',
+ a:['You can ignore this amount. You will not be charged.'],
+ k:'cod cash on delivery price checkout order'},
+
+/* ---------- Raising a concern ---------- */
+{id:'contacts',c:'help',top:1,q:'Who are the HR and Operations contacts?',
+ a:['- {HRLIST}','- {OPSLIST}','HR office hours are 10am–5pm. For any issue, also raise a ticket in the UC app so there is a record.'],
+ k:'contact number hr operations phone call tawag marchelle diane dianne rachelle rache faizan'},
+{id:'concern',c:'help',top:1,q:'How do I raise a concern about anything?',
+ a:['Raise a ticket in the UC app (Help section). Include clear details and screenshots where possible.'],
+ k:'concern complaint ticket help report reklamo'},
+{id:'noaction',c:'help',q:'I have already reported my concern, or my supervisor has not helped. How can I escalate it?',
+ a:['Call {HR} directly.'],
+ k:'no action escalate supervisor not helpful hr'},
+
+/* ---------- Safety & wellbeing ---------- */
+{id:'otp',c:'safe',q:'Someone has asked for my OTP, password or PIN.',
+ a:['Never share them. No one, including MOI or any government office, will ever ask for your passwords, OTPs or PINs.'],
+ k:'otp password pin scam moi absher security'},
+{id:'struggle',c:'safe',q:'I am struggling and thinking of leaving.',
+ a:['Life abroad can be very hard, and you are not alone. Running away (huroob) is not the solution. Please talk to your trainer or supervisor. The training team is here to support you.'],
+ k:'huroob hurob runaway run away stress pagod uwi quit'}
+];
+const CONTACT={
+ HR:'Yammak HR: Ms. Marchelle (+966 50 473 7501), Ms. Diane (+966 54 415 5713) or Ms. Rachelle (+966 56 035 9198)',
+ MARCHELLE:'Yammak HR, Ms. Marchelle (+966 50 473 7501)',
+ DIANE:'Ms. Diane, HR (+966 54 415 5713)',
+ OPS:'the Operations team, Mr. Faizan (+966 54 954 4716)',
+ HROPS:'HR, Ms. Diane (+966 54 415 5713), or the Operations team, Mr. Faizan (+966 54 954 4716)',
+ HRLIST:'Yammak HR: Ms. Marchelle +966 50 473 7501 · Ms. Diane +966 54 415 5713 · Ms. Rachelle +966 56 035 9198',
+ OPSLIST:'Operations: Mr. Faizan +966 54 954 4716'
+};
+MAIN.forEach(f=>{f.a=f.a.map(p=>p.replace(/\{([A-Z]+)\}/g,(m,k)=>CONTACT[k]||m))});
+
+const FAQ=MAIN;
+
+const TIERS=[['Diamond','4.95 and up','#5b2a86',100],['Gold','4.90 – 4.94','#c8962b',84],['Silver','4.85 – 4.89','#8d93a1',68],['Bronze','4.75 – 4.84','#a5673f',52],['PIP / retraining','below 4.75','#c0392b',30]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const showCheck=f=>!PUBLIC&&f.check;
+let cat='all', only=false, term='';
+
+const terms=()=>term.toLowerCase().split(/\s+/).filter(Boolean);
+const hl=t=>{let s=esc(t);for(const w of terms()){if(w.length<2)continue;s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi'),'<mark>$1</mark>')}return s};
+const hay=f=>(f.q+' '+f.a.join(' ')+' '+f.k).toLowerCase();
+const match=f=>(cat==='all'||(cat==='top'?f.top:f.c===cat))&&(!only||showCheck(f))&&terms().every(w=>hay(f).includes(w));
+
+const body=f=>{let out='',ul=false;for(const p of f.a){if(p==='TIERS'){if(ul){out+='</ul>';ul=false}out+='<div class="tier">'+TIERS.map(t=>`<div><span style="width:${t[3]*0.9}px;background:${t[2]}"></span><b>${t[0]}</b> ${t[1]}</div>`).join('')+'</div><p style="font-size:14px">Bronze 4.75–4.79 does not earn incentives.</p>';continue}
+ if(p.startsWith('- ')){if(!ul){out+='<ul>';ul=true}out+='<li>'+hl(p.slice(2))+'</li>'}else{if(ul){out+='</ul>';ul=false}out+='<p>'+hl(p)+'</p>'}}
+ if(ul)out+='</ul>';return out};
+
+const item=f=>`<details id="${f.id}"><summary>${f.top?'<span class="tag t-common">Most asked</span>':''}${showCheck(f)?`<span class="tag t-check">${f.pend?'Needs answer':'Confirm'}</span>`:''}<span>${hl(f.q)}</span></summary><div class="ans">${body(f)}${showCheck(f)?``:''}<div class="acts"><button data-copy="${f.id}">Copy for WhatsApp</button></div></div></details>`;
+
+function render(){
+ const hits=FAQ.filter(match);
+ let html='';
+ for(const [k,name] of CATS){const g=hits.filter(f=>f.c===k);if(g.length)html+=`<section class="grp"><h2>${name}</h2>${g.map(item).join('')}</section>`}
+ $('#list').innerHTML=html;
+ $('#empty').hidden=hits.length>0;
+ const label=cat==='all'?'All topics':cat==='top'?'Most asked':CATS.find(c=>c[0]===cat)[1];
+ $('#count').textContent=label+' · '+hits.length+(hits.length===1?' question':' questions');
+ $('#clear').style.visibility=term?'visible':'hidden';
+ $('#reset').style.visibility=(cat!=='all'||term||only)?'visible':'hidden';
+ if((term&&hits.length<=3)||(cat!=='all'&&hits.length<=2))document.querySelectorAll('#list details').forEach(d=>d.open=true);
+}
+function tiles(){
+ const opts=[['all','All topics','all',FAQ.length],['top','Most asked','fire',FAQ.filter(f=>f.top).length],...CATS.map(([k,n,i])=>[k,n,i,FAQ.filter(f=>f.c===k).length])];
+ $('#grid').innerHTML=opts.map(([k,n,i,c])=>`<button data-cat="${k}" class="${k==='top'?'all':''}" aria-pressed="${k===cat}">${ico(i)}<b>${n}</b><small>${c} question${c===1?'':'s'}</small></button>`).join('');
+}
+function openHash(){const id=location.hash.slice(1);const d=id&&document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView?.({block:'start'})}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function waText(f){return '*'+f.q+'*\n\n'+f.a.filter(p=>p!=='TIERS').map(p=>p.startsWith('- ')?'• '+p.slice(2):p).join('\n')+(f.id==='tiers'?'\n\n'+TIERS.map(t=>'• '+t[0]+': '+t[1]).join('\n'):'')}
+
+$('#q').addEventListener('input',e=>{term=e.target.value.trim();if(term&&cat!=='all'){cat='all';tiles()}render()});
+$('#clear').addEventListener('click',()=>{$('#q').value='';term='';render();$('#q').focus()});
+$('#reset').addEventListener('click',()=>{cat='all';term='';only=false;$('#q').value='';tiles();render()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;tiles();render();$('main').scrollIntoView?.({block:'start'})});
+
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const f=FAQ.find(x=>x.id===b.dataset.copy);
+ try{await navigator.clipboard.writeText(waText(f));toast('Copied. Paste it in WhatsApp.')}catch(err){toast('Copy not allowed here. Select the text instead.')}});
+window.addEventListener('hashchange',openHash);
+tiles();render();openHash();
+}
+</script>
+</body>
+</html>
